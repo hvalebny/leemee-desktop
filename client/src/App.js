@@ -1,41 +1,51 @@
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
-
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Layout from "./components/Layout";
+import BottomPlayer from "./components/BottomPlayer";
 import ProtectedRoute from "./components/ProtectedRoute";
+import GuestRoute from "./components/GuestRoute";
 
 import Home from "./pages/Home";
-import Profile from "./pages/Profile";
-import Upload from "./pages/Upload";
-import Room from "./pages/Room";
-import CreateRoom from "./pages/CreateRoom";
-import Settings from "./pages/Settings";
-
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Forgot from "./pages/Forgot";
+import ForgotPassword from "./pages/ForgotPassword";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import Upload from "./pages/Upload";
+import Rooms from "./pages/Rooms";
+import CreateRoom from "./pages/CreateRoom";
+import Room from "./pages/Room";
 
-function AppWrapper() {
-  const location = useLocation();
-
-  const isAuthPage = ["/login", "/register", "/forgot"].includes(
-    location.pathname
-  );
-
+function App() {
   return (
-    <>
-      {!isAuthPage && <Navbar />}
+    <Router>
+      <Navbar />
 
-      <Layout>
+      <main className="main-layout">
         <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot" element={<Forgot />} />
+          <Route
+            path="/login"
+            element={
+              <GuestRoute>
+                <Login />
+              </GuestRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <GuestRoute>
+                <Register />
+              </GuestRoute>
+            }
+          />
+          <Route
+            path="/forgot"
+            element={
+              <GuestRoute>
+                <ForgotPassword />
+              </GuestRoute>
+            }
+          />
 
           <Route
             path="/"
@@ -45,25 +55,6 @@ function AppWrapper() {
               </ProtectedRoute>
             }
           />
-
-          <Route
-            path="/create-room"
-            element={
-              <ProtectedRoute>
-                <CreateRoom />
-              </ProtectedRoute>
-            }
-          />
-
-          <Route
-            path="/room/:id"
-            element={
-              <ProtectedRoute>
-                <Room />
-              </ProtectedRoute>
-            }
-          />
-
           <Route
             path="/profile/:username"
             element={
@@ -72,16 +63,6 @@ function AppWrapper() {
               </ProtectedRoute>
             }
           />
-
-          <Route
-            path="/upload"
-            element={
-              <ProtectedRoute>
-                <Upload />
-              </ProtectedRoute>
-            }
-          />
-
           <Route
             path="/settings"
             element={
@@ -90,16 +71,44 @@ function AppWrapper() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/upload"
+            element={
+              <ProtectedRoute>
+                <Upload />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/rooms"
+            element={
+              <ProtectedRoute>
+                <Rooms />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/create-room"
+            element={
+              <ProtectedRoute>
+                <CreateRoom />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/room/:id"
+            element={
+              <ProtectedRoute>
+                <Room />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-      </Layout>
-    </>
-  );
-}
+      </main>
 
-export default function App() {
-  return (
-    <Router>
-      <AppWrapper />
+      <BottomPlayer />
     </Router>
   );
 }
+
+export default App;

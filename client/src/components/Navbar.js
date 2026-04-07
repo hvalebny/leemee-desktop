@@ -1,43 +1,41 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
-    <div style={styles.nav}>
-      <div>Leemee</div>
-
-      <div style={styles.links}>
-        <Link to="/">Главная</Link>
-        <Link to="/create-room">Создать</Link>
-        <Link to="/upload">Загрузить</Link>
-        <Link to="/profile/test">Профиль</Link>
-        <button onClick={logout} style={styles.button}>
-          Выйти
-        </button>
+    <header className="navbar">
+      <div className="navbar-left">
+        <Link to="/" className="brand">
+          SyncMusic
+        </Link>
       </div>
-    </div>
+
+      {user ? (
+        <nav className="navbar-links">
+          <Link to="/">Главная</Link>
+          <Link to="/rooms">Комнаты</Link>
+          <Link to="/create-room">Создать</Link>
+          <Link to="/upload">Загрузка</Link>
+          <Link to={`/profile/${user.username}`}>Профиль</Link>
+          <Link to="/settings">Настройки</Link>
+          <button className="ghost-btn" onClick={handleLogout}>
+            Выйти
+          </button>
+        </nav>
+      ) : (
+        <nav className="navbar-links">
+          <Link to="/login">Вход</Link>
+          <Link to="/register">Регистрация</Link>
+        </nav>
+      )}
+    </header>
   );
 }
-
-const styles = {
-  nav: {
-    display: "flex",
-    justifyContent: "space-between",
-    padding: 15,
-    background: "#111",
-    color: "white",
-  },
-  links: {
-    display: "flex",
-    gap: 15,
-    alignItems: "center",
-  },
-  button: {
-    background: "red",
-    border: "none",
-    color: "white",
-    padding: "5px 10px",
-  },
-};
